@@ -1,0 +1,278 @@
+﻿@using MiniBank_Portal.ViewModels
+@model BalanceCheckViewModel;
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error-box">
+        @Model.ErrorMessage
+    </div>
+}
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniBank Portal</title>
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .error-box{
+                background:#fef2f2;
+                color:#dc2626;
+                border:1px solid #fecaca;
+                padding:15px;
+                border-radius:10px;
+                margin-bottom:20px;
+                font-weight:600;
+}
+
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background-color: #f8f9fb;
+                color: #1a1a2e;
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 18px 40px;
+                background-color: #ffffff;
+                border-bottom: 1px solid #eaeaea;
+            }
+
+            .logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                background-color: #0f0f1a;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 16px;
+            }
+
+            .logo-text {
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .date-badge {
+                background-color: #f1f2f6;
+                padding: 6px 14px;
+                border-radius: 20px;
+                font-size: 13px;
+                color: #555;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+                background-color: #22c55e;
+                border-radius: 50%;
+            }
+
+            main {
+                max-width: 620px;
+                margin: 70px auto;
+                padding: 0 20px;
+            }
+
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background-color: #e8edfd;
+                color: #3355e8;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                padding: 6px 14px;
+                border-radius: 20px;
+                margin-bottom: 16px;
+            }
+
+                .pill::before {
+                    content: '';
+                    width: 6px;
+                    height: 6px;
+                    background-color: #3355e8;
+                    border-radius: 50%;
+                }
+
+            h1 {
+                font-size: 34px;
+                margin-bottom: 10px;
+            }
+
+            .subtext {
+                color: #666;
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .card {
+                background: white;
+                border: 1px solid #e5e5e5;
+                border-radius: 12px;
+                padding: 20px 24px;
+                margin-bottom: 20px;
+            }
+
+                .card label {
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #888;
+                    letter-spacing: 0.5px;
+                    margin-bottom: 10px;
+                }
+
+            .input-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .input-row .hash {
+                    color: #3355e8;
+                    font-weight: 700;
+                    font-size: 20px;
+                }
+
+                .input-row input {
+                    flex: 1;
+                    border: none;
+                    outline: none;
+                    font-size: 20px;
+                    letter-spacing: 4px;
+                    color: #1a1a2e;
+                }
+
+            .char-count {
+                font-size: 13px;
+                color: #999;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+                background-color: #3355e8;
+                color: white;
+                border: none;
+                padding: 16px;
+                border-radius: 10px;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+                button[type="submit"]:hover {
+                    background-color: #2a46c9;
+                }
+
+            footer {
+                text-align: center;
+                padding: 24px;
+                color: #999;
+                font-size: 13px;
+                border-top: 1px solid #eaeaea;
+                margin-top: 60px;
+            }
+
+            .help-btn {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                width: 44px;
+                height: 44px;
+                background-color: #0f0f1a;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .error-text {
+                color: #dc2626;
+                font-size: 13px;
+                margin-top: 8px;
+            }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🏦</div>
+            <div class="logo-text">MiniBank</div>
+        </div>
+        <div class="date-badge">
+            <span class="dot"></span>
+            <span id="dateTime"></span>
+        </div>
+    </header>
+
+    <main>
+        <span class="pill">REAL-TIME INQUIRY</span>
+        <h1>Account Balance Inquiry</h1>
+        <p class="subtext">Enter your 10-digit account number to view real-time balance and transaction data.</p>
+
+    <div asp-validation-summary="All" class="error-text"></div>
+        <form asp-controller="Home" asp-action="Index" method="post" >
+            <div class="card">
+    <label asp-for="AccountNumber"></label>
+
+    <div class="input-row">
+        <span class="hash">#</span>
+
+        <input asp-for="AccountNumber"
+               maxlength="10"
+               inputmode="numeric" />
+
+        <span id="charCount">0/10</span>
+    </div>
+
+    <span asp-validation-for="AccountNumber" class="error-text"></span>
+</div>
+            <button type="submit">Check Balance &rarr;</button>
+        </form>
+    </main>
+    @* <p>@ViewBag.DbStatus</p> *@
+
+    <footer>
+        MiniBank Portal &middot; Secured with 256-bit encryption &middot; All inquiries are logged
+    </footer>
+
+    <div class="help-btn">?</div>
+
+    <script>
+            const now = new Date();
+            document.getElementById('dateTime').innerText = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    </script>
+
+</body>
+</html>
